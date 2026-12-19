@@ -6,7 +6,7 @@ local h = component.proxy("5a0ec37e-c29f-421b-a765-9ba9c120e63f")
 local GREEN = 0x00FF00
 local START_X = 1
 local BASE_Y = 10
-local Z = 24
+local Z = 48
 
 -- FONT
 local font = {
