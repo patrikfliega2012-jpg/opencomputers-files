@@ -1,6 +1,6 @@
 
 local component = require("component")
-local h = component.proxy("b7ec1184-1d84-4537-ae2d-29a4c8356da0")
+local h = component.proxy("5a0ec37e-c29f-421b-a765-9ba9c120e63f")
 
 h.clear()
 h.setScale(1)
@@ -19,7 +19,7 @@ local patterns = {
 }
 
 local text = "QUANTUM LABS"
-local startX = 0
+local startX = 1
 local startZ = 2
 local y = 2
 local cursor = 0
@@ -32,15 +32,12 @@ for i = 1, #text do
     else
         local glyph = patterns[letter]
 
-        if glyph == nil then
-            error("Missing letter pattern: " .. letter)
-        end
-
         for row = 1, 7 do
             for col = 1, 3 do
                 if glyph[row]:sub(col, col) == "1" then
                     local x = startX + cursor + col - 1
                     local z = startZ + row - 1
+
                     h.set(x, y, z, 1)
                 end
             end
@@ -50,4 +47,4 @@ for i = 1, #text do
     end
 end
 
-print("QUANTUM LABS TABLETOP DISPLAY ONLINE")
+print("QUANTUM LABS // TABLETOP DISPLAY ONLINE")
