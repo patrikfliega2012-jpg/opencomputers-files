@@ -1,6 +1,7 @@
 
+
 local component = require("component")
-local h = component.proxy("5a0ec37e-c29f-421b-a765-9ba9c120e63f")
+local h = component.proxy("b7ec1184-1d84-4537-ae2d-29a4c8356da0")
 
 h.clear()
 h.setScale(1)
@@ -19,11 +20,11 @@ local patterns = {
 }
 
 local text = "QUANTUM LABS"
-local startX = 1
+
+local startX = 0
+local startZ = 2
 local y = 2
-local z = 2
 local cursor = 0
-local totalWidth = 46
 
 for i = 1, #text do
     local letter = text:sub(i, i)
@@ -36,14 +37,10 @@ for i = 1, #text do
         for row = 1, 7 do
             for col = 1, 3 do
                 if glyph[row]:sub(col, col) == "1" then
-                    local originalX = cursor + col - 1
-                    local originalY = row - 1
+                    local x = startX + cursor + col - 1
+                    local z = startZ + row - 1
 
-                    -- Rotate 180 degrees
-                    local rotatedX = startX + totalWidth - 1 - originalX
-                    local rotatedY = y + 6 - originalY
-
-                    h.set(rotatedX, rotatedY, z, 1)
+                    h.set(x, y, z, 1)
                 end
             end
         end
@@ -52,5 +49,4 @@ for i = 1, #text do
     end
 end
 
-print("QUANTUM LABS // REAR-FACING DISPLAY ONLINE")
-
+print("QUANTUM LABS // TABLETOP DISPLAY ONLINE")
