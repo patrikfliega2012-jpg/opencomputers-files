@@ -3,11 +3,11 @@ local h = component.proxy("5a0ec37e-c29f-421b-a765-9ba9c120e63f")
 
 -- QUANTUM LABS HOLOGRAM
 local GREEN = 0x00FF00
-local Z = 24
+local Z = 48
 
 -- POSITION
 local START_X = 3
-local TOP_Y = 20
+local TOP_Y = 10
 local BOTTOM_Y = 10
 
 -- 5x7 FONT
