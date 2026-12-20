@@ -5,7 +5,7 @@ local h = component.proxy("5a0ec37e-c29f-421b-a765-9ba9c120e63f")
 local GREEN = 0x00FF00
 local START_X = 1
 local BASE_Y = 0
-local Z = 49
+local Z = 48
 local LETTER_GAP = 0
 local SPACE_GAP = 2
 
