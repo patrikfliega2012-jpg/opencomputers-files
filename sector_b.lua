@@ -6,7 +6,7 @@ local GREEN = 0x00FF00
 local Z = 48
 
 -- POSITION
-local START_X = 3
+local START_X = 8
 local TOP_Y = 9
 local BOTTOM_Y = 1
 
@@ -131,5 +131,5 @@ drawText("QUANTUM", START_X, TOP_Y)
 -- BOTTOM LINE
 drawText("LABS", START_X + 18, BOTTOM_Y)
 
-print("QUANTUM LABS HOLOGRAM ONIE")
+print("QUANTUM LABS HOLOGRAM ONE")
 print("QUANTUM LABS - Display complete.")
