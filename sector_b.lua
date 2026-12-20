@@ -1,50 +1,114 @@
 local component = require("component")
 local h = component.proxy("5a0ec37e-c29f-421b-a765-9ba9c120e63f")
 
--- SETTINGS
+-- QUANTUM LABS HOLOGRAM
 local GREEN = 0x00FF00
-local START_X = 1
-local BASE_Y = 0
-local Z = 48
-local LETTER_GAP = 0
-local SPACE_GAP = 2
+local Z = 24
 
--- 4x7 FONT
+-- POSITION
+local START_X = 3
+local TOP_Y = 20
+local BOTTOM_Y = 10
+
+-- 5x7 FONT
 local font = {
-    Q = {"1110","1001","1001","1001","1011","1010","0111"},
-    U = {"1001","1001","1001","1001","1001","1001","0110"},
-    A = {"0110","1001","1001","1111","1001","1001","1001"},
-    N = {"1001","1101","1101","1011","1011","1001","1001"},
-    T = {"1111","0110","0110","0110","0110","0110","0110"},
-    M = {"1001","1111","1111","1001","1001","1001","1001"},
-    L = {"1000","1000","1000","1000","1000","1000","1111"},
-    B = {"1110","1001","1001","1110","1001","1001","1110"},
-    S = {"0111","1000","1000","0110","0001","0001","1110"}
+    Q = {
+        "01110",
+        "10001",
+        "10001",
+        "10001",
+        "10101",
+        "10010",
+        "01101"
+    },
+    U = {
+        "10001",
+        "10001",
+        "10001",
+        "10001",
+        "10001",
+        "10001",
+        "01110"
+    },
+    A = {
+        "01110",
+        "10001",
+        "10001",
+        "11111",
+        "10001",
+        "10001",
+        "10001"
+    },
+    N = {
+        "10001",
+        "11001",
+        "11001",
+        "10101",
+        "10011",
+        "10011",
+        "10001"
+    },
+    T = {
+        "11111",
+        "00100",
+        "00100",
+        "00100",
+        "00100",
+        "00100",
+        "00100"
+    },
+    M = {
+        "10001",
+        "11011",
+        "10101",
+        "10101",
+        "10001",
+        "10001",
+        "10001"
+    },
+    L = {
+        "10000",
+        "10000",
+        "10000",
+        "10000",
+        "10000",
+        "10000",
+        "11111"
+    },
+    B = {
+        "11110",
+        "10001",
+        "10001",
+        "11110",
+        "10001",
+        "10001",
+        "11110"
+    },
+    S = {
+        "01111",
+        "10000",
+        "10000",
+        "01110",
+        "00001",
+        "00001",
+        "11110"
+    }
 }
 
--- INITIALIZE
-h.clear()
-h.setScale(1)
-h.setPaletteColor(1, GREEN)
+-- DRAW FUNCTION
+local function drawText(message, startX, baseY)
+    local cursor = startX
 
--- DRAW LOGO
-local message = "QUANTUM LABS"
-local cursor = START_X
-
-for i = 1, #message do
-    local character = message:sub(i, i)
-
-    if character == " " then
-        cursor = cursor + SPACE_GAP
-    else
+    for i = 1, #message do
+        local character = message:sub(i, i)
         local glyph = font[character]
 
         if glyph then
             for row = 1, 7 do
-                for col = 1, 4 do
+                for col = 1, 5 do
                     if glyph[row]:sub(col, col) == "1" then
                         local x = cursor + col - 1
-                        local y = BASE_Y + 7 - row
+                        local y = baseY + 7 - row
 
                         h.set(x, y, Z, 1)
                     end
@@ -52,8 +116,20 @@ for i = 1, #message do
             end
         end
 
-        cursor = cursor + 4 + LETTER_GAP
+        cursor = cursor + 6
     end
 end
 
+-- INITIALIZE
+h.clear()
+h.setScale(1)
+h.setPaletteColor(1, GREEN)
+
+-- TOP LINE
+drawText("QUANTUM", START_X, TOP_Y)
+
+-- BOTTOM LINE
+drawText("LABS", START_X + 18, BOTTOM_Y)
+
+print("QUANTUM LABS HOLOGRAM ONLINE")
 print("QUANTUM LABS - Display complete.")
