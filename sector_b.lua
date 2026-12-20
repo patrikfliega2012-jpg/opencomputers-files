@@ -7,8 +7,8 @@ local Z = 48
 
 -- POSITION
 local START_X = 3
-local TOP_Y = 10
-local BOTTOM_Y = 0
+local TOP_Y = 9
+local BOTTOM_Y = 1
 
 -- 5x7 FONT
 local font = {
@@ -131,5 +131,5 @@ drawText("QUANTUM", START_X, TOP_Y)
 -- BOTTOM LINE
 drawText("LABS", START_X + 18, BOTTOM_Y)
 
-print("QUANTUM LABS HOLOGRAM ONLIE")
+print("QUANTUM LABS HOLOGRAM ONIE")
 print("QUANTUM LABS - Display complete.")
